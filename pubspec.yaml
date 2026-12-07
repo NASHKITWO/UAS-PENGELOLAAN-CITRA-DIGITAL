@@ -1,0 +1,17 @@
+name: tomato_leaf
+description: Deteksi penyakit daun tomat (GhostNet, ONNX).
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  onnxruntime: ^1.4.1
+  image_picker: ^1.1.2
+  image: ^4.2.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/model.onnx
+    - assets/classes.txt

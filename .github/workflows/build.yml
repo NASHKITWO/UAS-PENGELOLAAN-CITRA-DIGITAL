@@ -1,0 +1,25 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      # folder android/ dibuat otomatis, jadi repo cukup berisi lib/, assets/, pubspec.yaml
+      - run: flutter create --platforms=android --org com.ikhsan --project-name tomato_leaf .
+      - name: minSdk 24 (dibutuhkan onnxruntime) + izin kamera
+        run: |
+          sed -i 's/flutter.minSdkVersion/24/' android/app/build.gradle*
+          sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA"/>\n    <application#' android/app/src/main/AndroidManifest.xml
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tomato-leaf-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
