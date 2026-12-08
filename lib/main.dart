@@ -40,7 +40,14 @@ class _HomeState extends State<Home> {
     final x = await ImagePicker().pickImage(source: src);
     if (x == null || _session == null) return;
     final bytes = await x.readAsBytes();
-    final im = img.copyResize(img.decodeImage(bytes)!, width: size, height: size);
+    final decoded = img.decodeImage(bytes);
+    if (decoded == null) {
+      setState(() => _hasil = 'Gambar tidak dapat dibaca');
+      return;
+    }
+    // bicubic = sama dengan resize saat training (PIL BICUBIC); bakeOrientation = putar foto kamera sesuai EXIF
+    final im = img.copyResize(img.bakeOrientation(decoded),
+        width: size, height: size, interpolation: img.Interpolation.cubic);
     // NCHW, piksel RGB 0..255 (normalisasi sudah ada di dalam model)
     final data = Float32List(3 * size * size);
     for (var y = 0; y < size; y++) {

@@ -1,0 +1,13 @@
+{
+ "best_epoch": 83,
+ "test_accuracy": 0.93,
+ "macro_precision": 0.9135714285714285,
+ "macro_recall": 0.9266666666666665,
+ "macro_f1": 0.9111715799854083,
+ "mean_iou": 0.9050812721252441,
+ "median_iou": 0.9143105149269104,
+ "iou_over_0_5": 1.0,
+ "iou_over_0_75": 0.99,
+ "pretrained": true,
+ "epochs": 100
+}

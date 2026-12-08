@@ -1,0 +1,11 @@
+kelas,jumlah_uji,benar,precision,recall,f1
+bacterial_spot,10,6,0.8571,0.6000,0.7059
+early_blight,14,14,0.9333,1.0000,0.9655
+healthy,13,13,1.0000,1.0000,1.0000
+late_blight,4,4,0.5714,1.0000,0.7273
+leaf_mold,12,11,1.0000,0.9167,0.9565
+mosaic_virus,9,9,1.0000,1.0000,1.0000
+septoria_spot,8,6,0.8571,0.7500,0.8000
+spotted_spider_mites,10,10,1.0000,1.0000,1.0000
+target_spot,9,9,1.0000,1.0000,1.0000
+yellow_leaf_curl,11,11,0.9167,1.0000,0.9565

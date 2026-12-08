@@ -7,9 +7,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  onnxruntime: ^1.4.1
-  image_picker: ^1.1.2
-  image: ^4.2.0
+  onnxruntime: 1.4.1
+  image_picker: 1.1.2
+  image: 4.2.0
 flutter:
   uses-material-design: true
   assets:
