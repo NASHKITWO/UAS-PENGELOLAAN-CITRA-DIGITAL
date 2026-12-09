@@ -1,13 +1,13 @@
 {
- "best_epoch": 83,
- "test_accuracy": 0.93,
- "macro_precision": 0.9135714285714285,
- "macro_recall": 0.9266666666666665,
- "macro_f1": 0.9111715799854083,
- "mean_iou": 0.9050812721252441,
- "median_iou": 0.9143105149269104,
+ "best_epoch": 77,
+ "test_accuracy": 0.96,
+ "macro_precision": 0.9525,
+ "macro_recall": 0.9574999999999999,
+ "macro_f1": 0.9522038980509746,
+ "mean_iou": 0.9180154204368591,
+ "median_iou": 0.9238919615745544,
  "iou_over_0_5": 1.0,
- "iou_over_0_75": 0.99,
+ "iou_over_0_75": 1.0,
  "pretrained": true,
  "epochs": 100
 }

@@ -1,0 +1,7 @@
+{
+ "temperature": 0.6000000000000001,
+ "yakin": 0.8527,
+ "ragu": 0.5231,
+ "tta": true,
+ "best_epoch": 77
+}

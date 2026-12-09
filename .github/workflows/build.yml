@@ -20,15 +20,18 @@ jobs:
       # folder android/ dibuat otomatis; repo cukup berisi lib/, assets/, pubspec.yaml
       - name: Buat proyek Android
         run: flutter create --platforms=android --org com.ikhsan --project-name tomato_leaf .
-      - name: minSdk 24 (syarat onnxruntime), izin kamera, aturan R8
+      - name: minSdk 24 (syarat onnxruntime), izin kamera, aturan R8, nama aplikasi
         run: |
+          sed -i 's/android:label="[^"]*"/android:label="Muhammad Ikhsan Tomat"/' android/app/src/main/AndroidManifest.xml
           sed -i 's/flutter.minSdkVersion/24/' android/app/build.gradle*
           sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA"/>\n    <application#' android/app/src/main/AndroidManifest.xml
           printf '%s\n' '-keep class ai.onnxruntime.** { *; }' '-dontwarn ai.onnxruntime.**' > android/app/proguard-rules.pro
           grep -n "minSdk" android/app/build.gradle*
       - run: flutter pub get
       - run: flutter build apk --release
+      - name: Beri nama APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk "Muhammad Ikhsan Tomat.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: tomato-leaf-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: Muhammad-Ikhsan-Tomat
+          path: "Muhammad Ikhsan Tomat.apk"

@@ -1,0 +1,14 @@
+{
+ "YAKIN": {
+  "jumlah": 92,
+  "akurasi": 0.9891304347826086
+ },
+ "CUKUP YAKIN (periksa ulang)": {
+  "jumlah": 8,
+  "akurasi": 0.625
+ },
+ "TIDAK YAKIN (foto ulang)": {
+  "jumlah": 0,
+  "akurasi": null
+ }
+}

@@ -15,3 +15,4 @@ flutter:
   assets:
     - assets/model.onnx
     - assets/classes.txt
+    - assets/kalibrasi.json
